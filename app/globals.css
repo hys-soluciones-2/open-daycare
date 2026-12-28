@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette — taken from references/pantallas/feed.dc.html */
+  --color-canvas: #f6ecdf;
+  --color-surface: #fffdf9;
+  --color-line: #ece0d0;
+  --color-line-soft: #f0e6d8;
+  --color-ink: #3f362e;
+  --color-ink-body: #4a4038;
+  --color-muted: #a89a8b;
+  --color-muted-strong: #94887b;
+  --color-accent: #d9583c;
+  --color-accent-soft: #fbe3d8;
+  --color-accent-strong: #e0654a;
+
+  /* Fonts — loaded via Google Fonts <link> in app/layout.tsx */
+  --font-display: "Fredoka", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+}
+
+/* Base styles live in the `base` layer so Tailwind utilities (e.g. `text-white`,
+   `text-accent`) still win over them. Unlayered rules would beat every utility. */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Nunito", system-ui, sans-serif;
+    background: #f6ecdf;
+    color: #3f362e;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #e4d6c4;
+    border-radius: 8px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+}
