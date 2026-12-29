@@ -8,7 +8,7 @@ import { classroom, currentUser, posts } from "@/app/_data/mock";
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-canvas lg:flex-row">
-      <Sidebar currentUser={currentUser} classroom={classroom} />
+      <Sidebar currentUser={currentUser} classroom={classroom} activeItem="/" />
       <main className="min-w-0 flex-1 lg:h-screen lg:overflow-y-auto">
         <div className="mx-auto w-full max-w-[760px] px-4 pt-6 pb-20 sm:px-6 lg:px-10 lg:pt-[34px] lg:pb-20">
           <FeedHeader user={currentUser} classroom={classroom} />

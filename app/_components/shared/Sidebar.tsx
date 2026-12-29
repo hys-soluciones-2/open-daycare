@@ -4,9 +4,12 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Classroom, CurrentUser } from "@/app/_data/types";
 
+export type SidebarActiveItem = "/" | "/kids" | "/avisos" | "/mi-cuenta";
+
 interface SidebarProps {
   currentUser: CurrentUser;
   classroom: Classroom;
+  activeItem: SidebarActiveItem;
 }
 
 function SunIcon() {
@@ -150,15 +153,16 @@ function MenuIcon() {
 }
 
 const navItems = [
-  { label: "Feed", href: "/", icon: HomeIcon, active: true },
-  { label: "Niños", href: "/ninos", icon: ChildrenIcon, active: false },
-  { label: "Avisos", href: "/avisos", icon: BellIcon, active: false },
-  { label: "Mi cuenta", href: "/mi-cuenta", icon: UserIcon, active: false },
+  { label: "Feed", href: "/", icon: HomeIcon },
+  { label: "Niños", href: "/kids", icon: ChildrenIcon },
+  { label: "Avisos", href: "/avisos", icon: BellIcon },
+  { label: "Mi cuenta", href: "/mi-cuenta", icon: UserIcon },
 ];
 
 function SidebarContent({
   currentUser,
   classroom,
+  activeItem,
   onNavigate,
 }: SidebarProps & { onNavigate?: () => void }) {
   return (
@@ -191,22 +195,25 @@ function SidebarContent({
       </Link>
 
       <nav className="flex flex-1 flex-col gap-1">
-        {navItems.map(({ label, href, icon: Icon, active }) => (
-          <Link
-            key={href}
-            href={href}
-            onClick={onNavigate}
-            aria-current={active ? "page" : undefined}
-            className={`flex items-center gap-3 rounded-xl px-3 py-[11px] text-[14.5px] ${
-              active
-                ? "bg-accent-soft font-extrabold text-accent"
-                : "font-semibold text-[#6E6359]"
-            }`}
-          >
-            <Icon />
-            {label}
-          </Link>
-        ))}
+        {navItems.map(({ label, href, icon: Icon }) => {
+          const active = href === activeItem;
+          return (
+            <Link
+              key={href}
+              href={href}
+              onClick={onNavigate}
+              aria-current={active ? "page" : undefined}
+              className={`flex items-center gap-3 rounded-xl px-3 py-[11px] text-[14.5px] ${
+                active
+                  ? "bg-accent-soft font-extrabold text-accent"
+                  : "font-semibold text-[#6E6359]"
+              }`}
+            >
+              <Icon />
+              {label}
+            </Link>
+          );
+        })}
       </nav>
 
       <div className="mt-[10px] border-t border-line pt-[14px]">
@@ -236,7 +243,11 @@ function SidebarContent({
   );
 }
 
-export default function Sidebar({ currentUser, classroom }: SidebarProps) {
+export default function Sidebar({
+  currentUser,
+  classroom,
+  activeItem,
+}: SidebarProps) {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   useEffect(() => {
@@ -273,7 +284,11 @@ export default function Sidebar({ currentUser, classroom }: SidebarProps) {
 
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-screen w-[248px] flex-none flex-col border-r border-line bg-surface px-4 py-6 lg:flex">
-        <SidebarContent currentUser={currentUser} classroom={classroom} />
+        <SidebarContent
+          currentUser={currentUser}
+          classroom={classroom}
+          activeItem={activeItem}
+        />
       </aside>
 
       {/* Mobile drawer overlay */}
@@ -288,6 +303,7 @@ export default function Sidebar({ currentUser, classroom }: SidebarProps) {
             <SidebarContent
               currentUser={currentUser}
               classroom={classroom}
+              activeItem={activeItem}
               onNavigate={() => setIsDrawerOpen(false)}
             />
           </div>
