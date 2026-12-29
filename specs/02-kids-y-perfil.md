@@ -1,6 +1,6 @@
 # SPEC 02 — Pantallas Kids `/kids` y Perfil del niño `/kids/[id]`
 
-> **Status:** Approbado
+> **Status:** Implemented
 > **Depends on:** SPEC 01
 > **Date:** 2026-12-29
 > **Objective:** Replicar fielmente los prototipos `references/pantallas/ninos.dc.html` y `references/pantallas/perfil-nino.dc.html` como las pantallas `/kids` y `/kids/[id]`, con data ficticia, componentes descompuestos y el mismo patrón responsive del spec 01, sin lógica de negocio.
@@ -97,25 +97,25 @@ Notas:
 
 ## Acceptance criteria
 
-- [ ] `/kids` renderiza la lista y `/kids/mateo-fernandez` renderiza la ficha de Mateo; ninguna muestra 404 ni plantilla.
-- [ ] `/kids/[id]` con un id inexistente (p. ej. `/kids/no-existe`) devuelve 404.
-- [ ] Ambas pantallas muestran el Sidebar con "Niños" en estado activo (fondo `#FBE3D8`, texto `#D9583C`, font-weight 800) y "Feed" en estado inactivo; el href del item "Niños" es `/kids`.
-- [ ] `/` sigue mostrando "Feed" activo tras el cambio de `activeItem` (sin regresión del spec 01).
-- [ ] La cabecera de `/kids` muestra kicker "GESTIÓN", título "Niños" y botón "Agregar niño" que enlaza a `/kids/new`.
-- [ ] El buscador "Buscar niño…" se renderiza con su icono lupa y placeholder; no filtra (solo visual, por decisión).
-- [ ] Se renderizan las 8 tarjetas de la mock en grid de 2 columnas, con "SALA SOLES" y "8 niños" sobre la grilla.
-- [ ] Cada tarjeta muestra avatar con el color correcto de la mock, nombre, subtítulo ("3 años · 2 padres vinculados") y el elemento final según corresponda: badge MANÍ/LACTOSA/VINCULAR o chevron.
-- [ ] Las tarjetas tienen hover (borde `#F2A78E`, `translateY(-2px)`, transición 0.15s).
-- [ ] Cada tarjeta enlaza a `/kids/<id-del-niño>` (p. ej. `/kids/sofia-mendez`).
-- [ ] `/kids/mateo-fernandez` muestra "Volver a Niños" enlazando a `/kids`, el header con avatar 84px, "Mateo Fernández", "3 años · Sala Soles" y botón "Editar" hacia `/kids/new`.
-- [ ] Se muestra la alerta de alergias con fondo `#FBDAD6`, título "Alergias y notas" y el texto exacto de la mock.
-- [ ] La card de datos muestra las 3 filas: "12 mar 2022", "Soles", "feb 2025".
-- [ ] La columna lateral muestra el botón "Resumen del día" (hacia `/day-summary`) y "PADRES VINCULADOS" con Lucía (badge ACTIVA) y Diego (badge PENDIENTE) más el link "Vincular otro padre" hacia `/link-parent`.
-- [ ] Navegar de `/kids` a un niño y volver con "Volver a Niños" funciona sin 404.
-- [ ] A 375px no hay scroll horizontal en ninguna de las dos pantallas; el sidebar está oculto y aparece el hamburguesa.
-- [ ] Al abrir el drawer a 375px el menú completo se ve y "Niños" aparece activo.
-- [ ] A ≥1024px el sidebar fijo está visible y el hamburguesa no.
-- [ ] `npm run lint`, `npx tsc --noEmit` y `npm run build` pasan sin errores.
+- [x] `/kids` renderiza la lista y `/kids/mateo-fernandez` renderiza la ficha de Mateo; ninguna muestra 404 ni plantilla.
+- [x] `/kids/[id]` con un id inexistente (p. ej. `/kids/no-existe`) devuelve 404.
+- [x] Ambas pantallas muestran el Sidebar con "Niños" en estado activo (fondo `#FBE3D8`, texto `#D9583C`, font-weight 800) y "Feed" en estado inactivo; el href del item "Niños" es `/kids`.
+- [x] `/` sigue mostrando "Feed" activo tras el cambio de `activeItem` (sin regresión del spec 01).
+- [x] La cabecera de `/kids` muestra kicker "GESTIÓN", título "Niños" y botón "Agregar niño" que enlaza a `/kids/new`.
+- [x] El buscador "Buscar niño…" se renderiza con su icono lupa y placeholder; no filtra (solo visual, por decisión).
+- [x] Se renderizan las 8 tarjetas de la mock en grid de 2 columnas, con "SALA SOLES" y "8 niños" sobre la grilla.
+- [x] Cada tarjeta muestra avatar con el color correcto de la mock, nombre, subtítulo ("3 años · 2 padres vinculados") y el elemento final según corresponda: badge MANÍ/LACTOSA/VINCULAR o chevron.
+- [x] Las tarjetas tienen hover (borde `#F2A78E`, `translateY(-2px)`, transición 0.15s).
+- [x] Cada tarjeta enlaza a `/kids/<id-del-niño>` (p. ej. `/kids/sofia-mendez`).
+- [x] `/kids/mateo-fernandez` muestra "Volver a Niños" enlazando a `/kids`, el header con avatar 84px, "Mateo Fernández", "3 años · Sala Soles" y botón "Editar" hacia `/kids/new`.
+- [x] Se muestra la alerta de alergias con fondo `#FBDAD6`, título "Alergias y notas" y el texto exacto de la mock.
+- [x] La card de datos muestra las 3 filas: "12 mar 2022", "Soles", "feb 2025".
+- [x] La columna lateral muestra el botón "Resumen del día" (hacia `/day-summary`) y "PADRES VINCULADOS" con Lucía (badge ACTIVA) y Diego (badge PENDIENTE) más el link "Vincular otro padre" hacia `/link-parent`.
+- [x] Navegar de `/kids` a un niño y volver con "Volver a Niños" funciona sin 404.
+- [x] A 375px no hay scroll horizontal en ninguna de las dos pantallas; el sidebar está oculto y aparece el hamburguesa.
+- [x] Al abrir el drawer a 375px el menú completo se ve y "Niños" aparece activo.
+- [x] A ≥1024px el sidebar fijo está visible y el hamburguesa no.
+- [x] `npm run lint`, `npx tsc --noEmit` y `npm run build` pasan sin errores.
 
 ## Decisions
 
