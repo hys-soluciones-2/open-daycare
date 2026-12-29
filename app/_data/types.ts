@@ -24,3 +24,31 @@ export interface Classroom {
     name: string; // "Sala Soles"
     childrenCount: number; // 12
 }
+
+export type ParentStatus = "active" | "pending";
+
+export interface Parent {
+    id: string;
+    name: string; // "Lucía Fernández"
+    initial: string; // "L"
+    avatarColor: string; // "#C9B6E8"
+    relationLabel: string; // visible: "Mamá · activa" / "Papá · invitación enviada"
+    status: ParentStatus; // badge "ACTIVA" o "PENDIENTE"
+}
+
+export interface Child {
+    id: string; // slug of the URL: "mateo-fernandez"
+    name: string; // "Mateo Fernández"
+    initial: string; // "M"
+    age: string; // "3 años"
+    room: string; // "Soles"
+    avatarColor: string; // "#A9D9E8"
+    avatarTextColor: string; // "#1F7A93"
+    parentsSummary: string; // visible: "2 padres vinculados" / "sin padres vinculados"
+    allergyTag?: string; // card badge: "MANÍ" / "LACTOSA"
+    needsParentLink?: boolean; // shows the "VINCULAR" badge
+    birthday: string; // "12 mar 2022"
+    admission: string; // "feb 2025"
+    allergiesNote?: string; // allergy alert text
+    parents: Parent[]; // coherent with parentsSummary
+}
