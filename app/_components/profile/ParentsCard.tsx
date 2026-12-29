@@ -48,10 +48,10 @@ export default function ParentsCard({ parents }: ParentsCardProps) {
                 {parent.initial}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[14.5px] leading-[normal] font-extrabold text-ink">
+                <span className="block text-[14.5px] leading-[normal] font-extrabold text-ink">
                   {parent.name}
                 </span>
-                <span className="block truncate text-[12.5px] leading-[normal] text-muted">
+                <span className="block text-[12.5px] leading-[normal] text-muted">
                   {parent.relationLabel}
                 </span>
               </span>
