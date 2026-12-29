@@ -25,7 +25,7 @@ function ChevronIcon() {
 function CardBadge({ child }: ChildCardProps) {
   if (child.allergyTag) {
     return (
-      <span className="flex-none rounded-full bg-[#FBD8CC] px-[9px] py-[5px] text-[11px] font-extrabold text-[#D9684A]">
+      <span className="flex-none rounded-full bg-[#FBD8CC] px-[9px] py-[5px] text-[11px] leading-[normal] font-extrabold text-[#D9684A]">
         {child.allergyTag}
       </span>
     );
@@ -33,7 +33,7 @@ function CardBadge({ child }: ChildCardProps) {
 
   if (child.needsParentLink) {
     return (
-      <span className="flex-none rounded-full bg-[#F9D2DE] px-[9px] py-[5px] text-[11px] font-extrabold text-[#C56486]">
+      <span className="flex-none rounded-full bg-[#F9D2DE] px-[9px] py-[5px] text-[11px] leading-[normal] font-extrabold text-[#C56486]">
         VINCULAR
       </span>
     );
@@ -62,10 +62,10 @@ export default function ChildCard({ child }: ChildCardProps) {
         {child.initial}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate font-display text-[16px] font-semibold text-ink">
+        <span className="block truncate font-display text-[16px] leading-[normal] font-semibold text-ink">
           {child.name}
         </span>
-        <span className="block truncate text-[13px] text-muted">
+        <span className="block truncate text-[13px] leading-[normal] text-muted">
           {child.age} · {child.parentsSummary}
         </span>
       </span>

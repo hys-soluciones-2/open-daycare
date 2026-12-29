@@ -21,10 +21,10 @@ export default function ChildrenPageHeader() {
   return (
     <div className="mb-[22px] flex flex-wrap items-end justify-between gap-4">
       <div>
-        <div className="mb-1 text-[12.5px] font-extrabold tracking-[0.8px] text-accent">
+        <div className="mb-1 text-[12.5px] leading-[normal] font-extrabold tracking-[0.8px] text-accent">
           GESTIÓN
         </div>
-        <h1 className="m-0 font-display text-[30px] font-semibold text-ink">
+        <h1 className="m-0 font-display text-[30px] leading-[normal] font-semibold text-ink">
           Niños
         </h1>
       </div>

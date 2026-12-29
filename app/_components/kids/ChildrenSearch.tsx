@@ -27,7 +27,7 @@ export default function ChildrenSearch() {
         type="text"
         placeholder="Buscar niño…"
         aria-label="Buscar niño"
-        className="min-w-0 flex-1 border-none bg-none text-[15px] text-ink placeholder:text-[#B6A99B] focus:outline-none"
+        className="min-w-0 flex-1 border-none bg-none py-px text-[15px] leading-[normal] text-ink placeholder:text-[#B6A99B] focus:outline-none"
       />
     </div>
   );
