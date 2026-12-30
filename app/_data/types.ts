@@ -36,6 +36,16 @@ export interface Parent {
     status: ParentStatus; // badge "ACTIVA" o "PENDIENTE"
 }
 
+export interface Invitation {
+    code: string; // "7K4P9" — default value of the code input
+    email: string; // "lucia.fernandez@gmail.com"
+    childName: string; // "Mateo" (visible: "Mateo · Sala Soles")
+    room: string; // "Soles"
+    initial: string; // "M"
+    avatarColor: string; // "#A9D9E8"
+    avatarTextColor: string; // "#1F7A93"
+}
+
 export interface Child {
     id: string; // slug of the URL: "mateo-fernandez"
     name: string; // "Mateo Fernández"
