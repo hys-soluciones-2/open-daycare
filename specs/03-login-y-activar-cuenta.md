@@ -1,6 +1,6 @@
 # SPEC 03 — Pantallas Login `/login` y Activar cuenta `/activate-account`
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** SPEC 01
 > **Date:** 2026-12-30
 > **Objective:** Replicar fielmente los prototipos `references/pantallas/login.dc.html` y `references/pantallas/activar-cuenta.dc.html` como las rutas `/login` y `/activate-account`, sin el selector de rol de login y con navegación solo hacia rutas existentes.
@@ -75,22 +75,43 @@ Notas:
 
 ## Acceptance criteria
 
-- [ ] `/login` renderiza la pantalla de login sin 404 ni plantilla; el link del Sidebar `href="/login"` ya no da 404.
-- [ ] `/login` NO muestra el bloque "INGRESO COMO" ni los botones Personal / Familia.
-- [ ] `/login` muestra el panel hero con logo OpenDayCare, el h1 exacto, el párrafo y "🌿 Guardería Sala Soles".
-- [ ] El input de email tiene por defecto `caro@opendaycare.com` y el de password el placeholder `••••••••`.
-- [ ] "¿Olvidaste tu contraseña?" se renderiza en `#C5503A` y no navega a ningún lado (sin href).
-- [ ] El botón "Iniciar sesión" navega a `/` y el feed del spec 01 se muestra sin regresiones.
-- [ ] El link "Activá tu cuenta" navega a `/activate-account`.
-- [ ] `/activate-account` renderiza la pantalla de activación sin 404.
-- [ ] La card de invitación muestra avatar "M" en `#A9D9E8`/`#1F7A93`, "Te invitaron a seguir a" y "Mateo · Sala Soles".
-- [ ] El formulario muestra CÓDIGO `7K4P9` (estilo Fredoka, letter-spacing 3px), EMAIL `lucia.fernandez@gmail.com` y CREAR CONTRASEÑA con los valores por defecto del prototipo.
-- [ ] El checkbox de autorización aparece marcado por defecto y se puede desmarcar/marcar al hacer clic.
-- [ ] El botón "Activar mi cuenta" navega a `/`.
-- [ ] El link "Iniciar sesión" de la pantalla de activación navega a `/login`.
-- [ ] A 375px no hay scroll horizontal en ninguna de las dos pantallas; en `/login` el panel hero está oculto y el formulario está centrado.
-- [ ] A ≥1024px `/login` muestra las dos columnas (hero + formulario) como el prototipo.
-- [ ] `npm run lint`, `npx tsc --noEmit` y `npm run build` pasan sin errores.
+- [x] `/login` renderiza la pantalla de login sin 404 ni plantilla; el link del Sidebar `href="/login"` ya no da 404.
+    - Evidencia: clic en "Cerrar sesión" (Sidebar, `href="/login"`) → `location.pathname === "/login"`, sin texto de 404; `next build` genera `/login` como ruta estática.
+- [x] `/login` NO muestra el bloque "INGRESO COMO" ni los botones Personal / Familia.
+    - Evidencia: `document.body.innerText` no contiene "INGRESO COMO"; snapshot de accesibilidad sin botones de rol.
+- [x] `/login` muestra el panel hero con logo OpenDayCare, el h1 exacto, el párrafo y "🌿 Guardería Sala Soles".
+    - Evidencia: snapshot con h1 "El día de cada niño,compartido con su familia." + párrafo + "🌿 Guardería Sala Soles"; gradiente computado `linear-gradient(155deg, rgb(246,169,142) 0%, rgb(242,147,122) 45%, …)`; diff de píxeles vs `login.dc.html` en la columna hero: 0.65 % (solo antialiasing). Capturas: `.playwright-mcp/spec03-login-1280.png` vs `spec03-proto-login-1280.png`.
+- [x] El input de email tiene por defecto `caro@opendaycare.com` y el de password el placeholder `••••••••`.
+    - Evidencia: `email.value === "caro@opendaycare.com"` y `input[type=password].placeholder === "••••••••"` (`defaultValue`, sin estado controlado).
+- [x] "¿Olvidaste tu contraseña?" se renderiza en `#C5503A` y no navega a ningún lado (sin href).
+    - Evidencia: elemento `SPAN` (no `<a>`), `getComputedStyle().color === rgb(197,80,58)` = `#C5503A`, sin ancestor `<a>`.
+- [x] El botón "Iniciar sesión" navega a `/` y el feed del spec 01 se muestra sin regresiones.
+    - Evidencia: clic real → `location.pathname === "/"`; feed renderiza sidebar + posts + badge (0 errores de consola; captura `spec03-home-check.png`).
+- [x] El link "Activá tu cuenta" navega a `/activate-account`.
+    - Evidencia: clic real → `location.pathname === "/activate-account"`.
+- [x] `/activate-account` renderiza la pantalla de activación sin 404.
+    - Evidencia: ruta generada como estática en `next build` y render completo en `/activate-account`.
+- [x] La card de invitación muestra avatar "M" en `#A9D9E8`/`#1F7A93`, "Te invitaron a seguir a" y "Mateo · Sala Soles".
+    - Evidencia: avatar `M` con `background rgb(169,217,232)` = `#A9D9E8` y `color rgb(31,122,147)` = `#1F7A93` (leídos desde `invitation.avatarColor`/`avatarTextColor`); textos "Te invitaron a seguir a" y "Mateo · Sala Soles" presentes.
+- [x] El formulario muestra CÓDIGO `7K4P9` (estilo Fredoka, letter-spacing 3px), EMAIL `lucia.fernandez@gmail.com` y CREAR CONTRASEÑA con los valores por defecto del prototipo.
+    - Evidencia: input de código `value "7K4P9"`, `font-family: Fredoka`, `letter-spacing: 3px`, weight 700, 18px; email `lucia.fernandez@gmail.com`; password `contraseña`.
+- [x] El checkbox de autorización aparece marcado por defecto y se puede desmarcar/marcar al hacer clic.
+    - Evidencia: `checked === true` al cargar; clic en el label → `false`; segundo clic → `true`.
+- [x] El botón "Activar mi cuenta" navega a `/`.
+    - Evidencia: clic real → `location.pathname === "/"`.
+- [x] El link "Iniciar sesión" de la pantalla de activación navega a `/login`.
+    - Evidencia: `href="/login"` en el snapshot; al navegar renderiza `/login` sin 404.
+- [x] A 375px no hay scroll horizontal en ninguna de las dos pantallas; en `/login` el panel hero está oculto y el formulario está centrado.
+    - Evidencia: `documentElement.scrollWidth ≤ window.innerWidth` en ambas (login 375, activate 365/375); en `/login` a 375px el `innerText` no contiene el h1 del hero y el input queda centrado (centro 186 vs 187 del viewport). Capturas: `spec03-login-375.png`, `spec03-activate-375.png`. Sin overflow tampoco a 768px (`spec03-login-768.png`, `spec03-activate-768.png`).
+- [x] A ≥1024px `/login` muestra las dos columnas (hero + formulario) como el prototipo.
+    - Evidencia: `grid lg:grid-cols-[1.05fr_1fr]`; captura `spec03-login-1280.png` con hero + formulario; alturas/gaps de los elementos idénticos a `login.dc.html`.
+- [x] `npm run lint`, `npx tsc --noEmit` y `npm run build` pasan sin errores.
+    - Evidencia: lint exit 0 (0 errores; 1 warning preexistente `@next/next/no-page-custom-font` en `app/layout.tsx` por los `<link>` de Google Fonts, heredado del SPEC 01), `tsc --noEmit` exit 0, `next build` exit 0 (8/8 páginas).
+
+> **Verificación 2026-12-30 — correcciones aplicadas durante el check:**
+>
+> 1. `leading-[normal]` añadido a inputs, labels, h2, subtítulo, botones, párrafos de pie y textos de la card en `LoginForm` / `ActivateForm` / `InvitationCard`: heredaban `line-height: 1.5` de Tailwind y quedaban 2–5px más altos que el prototipo. Con el fix, alturas y gaps coinciden al píxel con los `.dc.html` (diff total en `/activate-account`: 0.1 % de píxeles).
+> 2. `InvitationCard` usa `invitation.avatarColor` / `invitation.avatarTextColor` (vía `style`) en lugar de valores hardcodeados, como `ChildCard` / `ParentsCard`.
 
 ## Decisions
 
