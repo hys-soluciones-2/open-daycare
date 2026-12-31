@@ -1,4 +1,4 @@
-import type { Child, Classroom, CurrentUser, Post } from "./types";
+import type { Child, Classroom, CurrentUser, Invitation, Post } from "./types";
 
 export const currentUser: CurrentUser = {
     name: "Caro Giménez",
@@ -9,6 +9,16 @@ export const currentUser: CurrentUser = {
 export const classroom: Classroom = {
     name: "Sala Soles",
     childrenCount: 12,
+};
+
+export const invitation: Invitation = {
+    code: "7K4P9",
+    email: "lucia.fernandez@gmail.com",
+    childName: "Mateo",
+    room: "Soles",
+    initial: "M",
+    avatarColor: "#A9D9E8",
+    avatarTextColor: "#1F7A93",
 };
 
 export const posts: Post[] = [
